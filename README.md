@@ -1,110 +1,94 @@
-#include <iostream>
-using namespace std;
+# 01 - Lista Simplesmente Encadeada (Linked List)
 
-struct Elemento {
-    int valor;
-    Elemento* prox;
-};
+## Descrição
+Exercício com Lista Simplesmente Encadeada (Linked List).
 
-class Lista {
-public:
-    Elemento* inicio;
-    int qtd;
+## Funcionalidades
+- [x] Criação/Inicialização: criar uma lista vazia
+- [x] Inserção: início da lista
+- [x] Liberar lista (destroi): Liberar a memória da lista
+- [x] Mostrar lista: imprime os elementos da lista
+- [x] Lista Vazia: verifica se lista está vazia
+- [x] Número de Elementos: quantidade de elementos na lista
+- [x] Inserção: posição específica
+- [x] Remoção: elemento (node) de posição específica
+- [x] Inversão: Inverter os elementos da lista
 
-    Lista() {
-        inicio = nullptr;
-        qtd = 0;
-    }
+## Pré-requisitos
 
-    bool listaVazia() {
-        return (inicio == nullptr);
-    }
+## Ferramentas de Desenvolvimento
 
-    void inserirNoInicio(int v) {
-        Elemento* novo = new Elemento();
-        novo->valor = v;
-        novo->prox = inicio;
-        inicio = novo;
-        qtd++;
-    }
+- **Compilador:** GCC/G++
+- **Debugger:** GDB
+- **Editor:** Visual Studio Code (opcional)
 
-    void inserirNaPosicao(int v, int pos) {
-        if (pos < 0 || pos > qtd) return;
-        
-        if (pos == 0) {
-            inserirNoInicio(v);
-            return;
-        }
+## Instalação
 
-        Elemento* novo = new Elemento();
-        novo->valor = v;
-        
-        Elemento* aux = inicio;
-        for (int i = 0; i < pos - 1; i++) {
-            aux = aux->prox;
-        }
-        
-        novo->prox = aux->prox;
-        aux->prox = novo;
-        qtd++;
-    }
+1. Clone o repositório.
+2. Certifique-se de ter o `g++` e `gdb` instalados em seu sistema.
 
-    void removerDaPosicao(int pos) {
-        if (listaVazia() || pos < 0 || pos >= qtd) return;
+# Execução
 
-        Elemento* remover;
-        if (pos == 0) {
-            remover = inicio;
-            inicio = inicio->prox;
-        } else {
-            Elemento* aux = inicio;
-            for (int i = 0; i < pos - 1; i++) {
-                aux = aux->prox;
-            }
-            remover = aux->prox;
-            aux->prox = remover->prox;
-        }
-        delete remover;
-        qtd--;
-    }
+## Compilação Manual
 
-    void imprimir() {
-        Elemento* aux = inicio;
-        while (aux != nullptr) {
-            cout << aux->valor << " ";
-            aux = aux->prox;
-        }
-        cout << endl;
-    }
+Para compilar o projeto manualmente via terminal:
 
-    void inverter() {
-        Elemento *ant = nullptr, *atual = inicio, *depois = nullptr;
-        while (atual != nullptr) {
-            depois = atual->prox;
-            atual->prox = ant;
-            ant = atual;
-            atual = depois;
-        }
-        inicio = ant;
-    }
+```bash
+g++ main.cpp src/linked_list.cpp -Iinclude -o main
+./main
+```
 
-    ~Lista() {
-        Elemento* aux = inicio;
-        while (aux != nullptr) {
-            Elemento* t = aux->prox;
-            delete aux;
-            aux = t;
-        }
-    }
-};
+## Depuração (Debugging)
 
-int main() {
-    Lista l;
-    l.inserirNoInicio(10);
-    l.inserirNoInicio(20);
-    l.inserirNaPosicao(15, 1);
-    l.imprimir();
-    l.inverter();
-    l.imprimir();
-    return 0;
-}
+### Via VSCode (Interface Gráfica)
+
+O projeto já está configurado com os arquivos `.vscode/tasks.json` e `.vscode/launch.json`.
+
+1.  Abra a pasta do projeto no VSCode.
+2.  Coloque breakpoints clicando na margem esquerda do código.
+3.  Pressione **F5** ou acesse a aba **Run and Debug** e clique em "Debug Linked List".
+4.  O VSCode irá compilar o projeto com símbolos de debug (`-g`) automaticamente antes de iniciar a sessão.
+
+### Via CLI (Terminal com GDB)
+
+1.  **Compilar com símbolos de debug:**
+    ```bash
+    g++ -g main.cpp src/linked_list.cpp -Iinclude -o main
+    ```
+
+2.  **Iniciar o GDB:**
+    ```bash
+    gdb ./main
+    ```
+
+3.  **Comandos básicos do GDB:**
+    - `break main`: Define um ponto de parada na função principal.
+    - `run` (ou `r`): Inicia a execução do programa.
+    - `next` (ou `n`): Executa a próxima linha de código.
+    - `step` (ou `s`): Entra em uma função.
+    - `print <variavel>` (ou `p`): Exibe o valor de uma variável.
+    - `continue` (ou `c`): Continua a execução até o próximo breakpoint.
+    - `info breakpoints`: Lista todos os breakpoints.
+    - `quit` (ou `q`): Sai do GDB.
+
+4. **Fluxo de Exemplo**:
+
+    ```
+    (gdb) info breakpoints
+    (gdb) break main
+    (gdb) break criaLista()
+    (gdb) run
+    (gdb) next
+    (gdb) next
+    (gdb) print lista
+    (gdb) quit
+    ```
+
+## Fluxo de Testes
+
+Para compilar e rodar os testes:
+
+```bash
+g++ tests/tests.cpp src/linked_list.cpp -Iinclude -o tests_bin
+./tests_bin
+```
